@@ -30,6 +30,13 @@ python main.py
 
 Em desenvolvimento. O objetivo é evoluir o assistente com integração a modelos de inteligência artificial e novas funcionalidades.
 
+## Próximas melhorias
+
+- Melhorar o reconhecimento de comandos.
+- Aprimorar o sistema de memória.
+- Integrar um modelo de inteligência artificial.
+- Adicionar interação por voz.
+
 ## Autora
 
 Desenvolvido por Isabela Franco.
