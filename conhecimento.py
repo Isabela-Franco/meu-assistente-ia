@@ -5,13 +5,21 @@ informacoes = {
 
 assuntos = {
     "animal": "meu animal favorito",
-    "comida": "comida favorita",
-    "cor": "cor favorita",
+    "comida": "comida_favorita",
+    "cor": "cor_favorita",
     "nome": "nome",
+    "jogo": "meu jogo favorito",
 }
 
 intencoes = {
-    "consultar": ["qual", "quem", "onde", "quando", "o que"],
+    "consultar": [
+        "qual", 
+        "quem", 
+        "onde", 
+        "quando,", 
+        "o que",
+        "você sabe",
+        "lembra"],
     "ensinar": ["aprenda que"],
     "conversar": ["oi", "olá", "tudo bem"]
 }
