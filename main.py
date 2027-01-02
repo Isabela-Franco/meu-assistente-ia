@@ -1,5 +1,7 @@
 from memoria import carregar_memoria
+from ia import perguntar_ia
 from comandos import processar_comando
+from ia import limpar_historico
 
 def iniciar_assistente():
 
@@ -14,6 +16,7 @@ def iniciar_assistente():
         comando = " ".join(comando.split())
 
         if comando == "sair":
+            limpar_historico()
             print("Até logo!")
             break
 

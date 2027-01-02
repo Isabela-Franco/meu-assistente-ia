@@ -1,5 +1,6 @@
 from memoria import memoria, salvar_memoria
 from conhecimento import informacoes, assuntos, intencoes
+from ia import perguntar_ia
 
 def processar_comando(comando):
 
@@ -15,12 +16,14 @@ def processar_comando(comando):
         if intencao:
             break
 
-    if comando == "oi":
-        print("Olá! Como posso ajudar?")
-        return
+    if intencao == "conversar":
 
-    elif comando == "tudo bem":
-        print("Estou funcionando perfeitamente!")
+        if "tudo bem" in comando:
+            print("Estou funcionando perfeitamente")
+
+        else:
+            print("Olá! Como posso ajudá-lo?")
+
         return
 
     elif comando == "seu nome":
@@ -34,42 +37,48 @@ def processar_comando(comando):
         print("Prazer em conhecer você,", nome)
         return
 
-    elif comando.startswith("aprenda que"):
+    elif intencao == "ensinar":
         informacao = comando.replace("aprenda que", "").strip()
 
-        if "=" in informacao:
-            chave, valor = informacao.split("=", 1)
+        if "é" in informacao:
+            chave, valor = informacao.split("é", 1)
 
-            memoria[chave.strip()] = valor.strip()
-            salvar_memoria()
+        else:
+            print("Formato inválido. Use 'aprenda que informação é valor'.")
+            return
 
-            print("Aprendi uma informação nova!")
-            return
-        
-        else :
-            print("Formato inválido. Use 'aprenda que chave = valor'.")
-            return
+        memoria[chave.strip()] = valor.strip()
+        salvar_memoria()
+
+        print("Aprendi uma informação nova!")
+        return
 
     for frase, chave in informacoes.items():
         if comando.startswith(frase):
             valor = comando.replace(frase, "", 1).strip()
+            valor = valor.removeprefix("é ").strip()
 
             memoria[chave] = valor
             salvar_memoria()
 
             assunto = frase.replace("minha ", "")
-            valor = valor.removeprefix("é ").strip()
 
             print(f"Aprendi! Vou lembrar que sua {assunto} é {valor}.")
             return
 
-    if intencao == "consultar":
+    if intencao == "consultar" or any(frase in comando for frase in [
+        "meu animal favorito",
+        "minha comida favorita",
+        "minha cor favorita",
+        "meu jogo favorito"
+    ]):
         for palavra, chave in assuntos.items():
             if palavra in palavras:
                 if chave in memoria:
-                    print(f"Eu sei! Sua {palavra} favorita é {memoria[chave]}.")    
+                    assunto = chave.replace("_", " ").replace("meu ", "seu ").capitalize()
+                    print(f"Eu sei! {assunto}: {memoria[chave]}.")    
                 else:
                     print(f"Ainda não sei essa informação.")
                 return
 
-    print("Não conheço esse comando.")
+    print(perguntar_ia(comando))
